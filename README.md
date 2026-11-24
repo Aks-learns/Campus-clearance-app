@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Campus Clearance
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A marketplace for college students to sell items they no longer need: furniture, electronics, books, vehicles, hostel items and appliances. It's built for students who are moving out or graduating.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Browse and filter** listings by category, price range, condition (Like New / Good / Fair), location and keyword
+- **Post a listing** with up to 5 photos (compressed automatically), price, condition, description and contact details
+- **Admin review:** every new listing starts as *pending*. An admin approves or rejects it, with a reason, before it goes live. Listings can also be marked featured, urgent or verified
+- **Accounts** with email sign-up, sign-in and password reset (Firebase Authentication)
+- **Report a listing** and a **support form**, with email notifications through EmailJS
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · Tailwind CSS · shadcn/ui · Zustand · Firebase (Auth + Firestore) · EmailJS
 
-## Expanding the ESLint configuration
+## Run it locally
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # starts the dev server at http://localhost:5173
+npm run build    # production build into dist/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The Firebase and EmailJS settings are in `src/config/firebase.ts` and `src/services/emailService.ts`. These web keys are public by design. The database itself is protected by Firestore security rules, which are set in the Firebase console.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Path | What it is |
+|---|---|
+| `src/App.tsx` | Main page: listings grid, filters, header |
+| `src/components/` | Listing, item detail, sign-in, report, support and admin modals; `ui/` holds shadcn components |
+| `src/services/` | Firestore data access and email sending |
+| `src/store/useStore.ts` | App state (Zustand) |
+| `src/types/` | Listing, user and filter types |
